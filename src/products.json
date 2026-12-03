@@ -1,0 +1,66 @@
+[
+  {
+    "id": "FS-101",
+    "name": "Caiet Atlas",
+    "category": "Hârtie",
+    "price": 45,
+    "stock": 5,
+    "icon": "📓"
+  },
+  {
+    "id": "FS-102",
+    "name": "Stilou Iris",
+    "category": "Scris",
+    "price": 120,
+    "stock": 3,
+    "icon": "🖋️"
+  },
+  {
+    "id": "FS-103",
+    "name": "Penar Terra",
+    "category": "Accesorii",
+    "price": 90,
+    "stock": 1,
+    "icon": "👝"
+  },
+  {
+    "id": "FS-104",
+    "name": "Bloc de desen",
+    "category": "Hârtie",
+    "price": 75,
+    "stock": 0,
+    "icon": "📒"
+  },
+  {
+    "id": "FS-105",
+    "name": "Creion grafit",
+    "category": "Scris",
+    "price": 9,
+    "stock": 12,
+    "icon": "✏️"
+  },
+  {
+    "id": "FS-106",
+    "name": "Agendă Luna",
+    "category": "Hârtie",
+    "price": 150,
+    "stock": 4,
+    "icon": "📔"
+  },
+  {
+    "id": "FS-107",
+    "name": "Rigla Flex",
+    "category": "Accesorii",
+    "price": 20,
+    "stock": 8,
+    "icon": "📏"
+  },
+  {
+    "id": "FS-108",
+    "name": "Marker Coral",
+    "category": "Scris",
+    "price": 32,
+    "stock": 2,
+    "icon": "🖍️"
+  }
+]
