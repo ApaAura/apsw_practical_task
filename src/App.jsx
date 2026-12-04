@@ -29,6 +29,11 @@ function App() {
   const [page, setPage] = useState('catalog');
   const [cart, setCart] = useState({});
   const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+  const cartProducts = products.filter(product => cart[product.id] > 0);
+  const cartTotal = cartProducts.reduce(
+    (sum, product) => sum + product.price * cart[product.id],
+    0
+  );
   const visible = selectProducts(products, filters);
   function addToCart(product) {
   setCart(current => {
@@ -43,7 +48,39 @@ function App() {
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș ({cartCount})</button>
   </nav></header><main>
-  {page === 'cart' ? <><h1>Coșul meu</h1><p>Coșul este gol.</p></> :
+  {page === 'cart' ? (
+  <>
+    <h1>Coșul meu</h1>
+
+    {cartProducts.length === 0 ? (
+      <p>Coșul este gol.</p>
+    ) : (
+      <>
+        <table>
+          <thead>
+            <tr>
+              <th>Produs</th>
+              <th>Cantitate</th>
+              <th>Preț unitar</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cartProducts.map(product => (
+              <tr key={product.id}>
+                <td>{product.name}</td>
+                <td>{cart[product.id]}</td>
+                <td>{money(product.price)}</td>
+                <td>{money(product.price * cart[product.id])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p><strong>Total: {money(cartTotal)}</strong></p>
+      </>
+    )}
+  </>
+) :
     detail ? <><button onClick={() => setDetail(null)}>← Înapoi la catalog</button>
       <h1>{detail.name}</h1><article><div className="art">{detail.icon}</div>
       <p>Cod produs: {detail.id}</p><p>{detail.category} · Stoc: {detail.stock} buc.</p>
