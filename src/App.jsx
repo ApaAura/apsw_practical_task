@@ -27,13 +27,21 @@ function App() {
   const [filters, setFilters] = useState(initial);
   const [detail, setDetail] = useState(null);
   const [page, setPage] = useState('catalog');
+  const [cart, setCart] = useState({});
+  const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
   const visible = selectProducts(products, filters);
   function addToCart(product) {
-    // Sarcina de implementare a elevului.
-  }
+  setCart(current => {
+    const quantity = current[product.id] ?? 0;
+
+    if (quantity >= product.stock) return current;
+
+    return { ...current, [product.id]: quantity + 1 };
+  });
+}
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
-    <button onClick={() => setPage('cart')}>Coș (0)</button>
+    <button onClick={() => setPage('cart')}>Coș ({cartCount})</button>
   </nav></header><main>
   {page === 'cart' ? <><h1>Coșul meu</h1><p>Coșul este gol.</p></> :
     detail ? <><button onClick={() => setDetail(null)}>← Înapoi la catalog</button>
