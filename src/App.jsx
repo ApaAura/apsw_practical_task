@@ -38,12 +38,12 @@ function App() {
     });
   }
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const inCart = id => cart.find(item => item.id === id)?.quantity || 0;
+    const cartTotal = cart.reduce((sum, item) => sum + products.find(p => p.id === item.id).price * item.quantity, 0); cart.find(item => item.id === id)?.quantity || 0;
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș ({cartCount})</button>
   </nav></header><main>
-  {page === 'cart' ? <><h1>Coșul meu</h1><p>Coșul este gol.</p></> :
+  {page === 'cart' ? <><h1>Coșul meu</h1>{cart.length === 0 ? <p>Coșul este gol.</p> : <><table><thead><tr><th>Produs</th><th>Cantitate</th><th>Preț unitar</th><th>Subtotal</th></tr></thead><tbody>{cart.map(item => { const p = products.find(x => x.id === item.id); return <tr key={item.id}><td>{p.name}</td><td>{item.quantity}</td><td>{money(p.price)}</td><td>{money(p.price * item.quantity)}</td></tr>; })}</tbody></table><p><strong>Total: {money(cartTotal)}</strong></p></>}</> :
     detail ? <><button onClick={() => setDetail(null)}>← Înapoi la catalog</button>
       <h1>{detail.name}</h1><article><div className="art">{detail.icon}</div>
       <p>Cod produs: {products[0].id}</p><p>{detail.category} · Stoc: {detail.stock} buc.</p>
